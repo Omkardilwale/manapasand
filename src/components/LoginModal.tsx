@@ -58,7 +58,7 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
           {step === "mobile" ? (
             <>
               <p className="text-charcoal/70 mb-4">
-                We'll send you a one-time password to verify your number
+                We&apos;ll send you a one-time password to verify your number
               </p>
               <input
                 type="tel"
