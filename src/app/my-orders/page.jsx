@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
 
-function formatDate(isoString: string) {
+function formatDate(isoString) {
   const d = new Date(isoString);
   return d.toLocaleDateString("en-IN", {
     day: "numeric",
@@ -37,7 +37,7 @@ export default function MyOrdersPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-charcoal mb-6 sm:mb-8">My Orders</h1>
 
           {orders.length === 0 ? (
-            <div className="text-center py-16 bg-sand/20 rounded-xl">
+            <div className="text-center py-16 bg-sand/20 rounded-2xl shadow-card">
               <p className="text-charcoal/70 text-lg mb-4">No orders yet</p>
               <Link href="/menu" className="btn-primary">
                 Order Now
@@ -48,7 +48,7 @@ export default function MyOrdersPage() {
               {orders.map((order) => (
                 <div
                   key={order.id}
-                  className="bg-white rounded-xl shadow-md p-4 sm:p-6 border border-sand/50"
+                  className="bg-white rounded-2xl shadow-card p-4 sm:p-6 border border-sand/30 hover:shadow-card-hover transition-shadow duration-300"
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div>

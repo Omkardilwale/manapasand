@@ -7,7 +7,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
 
-// Simulated rider locations (path from restaurant to customer)
 const RIDER_LOCATIONS = [
   { label: "Preparing your order", progress: 5 },
   { label: "Order picked up", progress: 20 },
@@ -30,7 +29,6 @@ export default function OrderSuccessPage() {
     setEtaMinutes(currentOrder.etaMinutes);
   }, [currentOrder, router]);
 
-  // Demo: countdown every 2 sec (1 min in real time)
   useEffect(() => {
     if (!currentOrder) return;
     const timer = setInterval(() => {
@@ -59,9 +57,8 @@ export default function OrderSuccessPage() {
       <Header />
       <main className="pt-24 xs:pt-28 sm:pt-28 pb-12 sm:pb-16 min-h-screen">
         <div className="max-w-2xl mx-auto px-4 xs:px-6">
-          {/* Success Message */}
           <div className="text-center mb-12">
-            <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+            <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4 animate-scale-in">
               <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
@@ -70,11 +67,8 @@ export default function OrderSuccessPage() {
             <p className="text-charcoal/70">Order ID: {currentOrder.id}</p>
           </div>
 
-          {/* Rider Location & Time */}
           <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
             <h2 className="font-display text-xl font-semibold text-charcoal mb-4">Track Your Order</h2>
-
-            {/* Rider status */}
             <div className="flex items-center gap-4 mb-6">
               <div className="w-14 h-14 rounded-full bg-terracotta/20 flex items-center justify-center">
                 <svg className="w-7 h-7 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -87,7 +81,6 @@ export default function OrderSuccessPage() {
               </div>
             </div>
 
-            {/* Progress bar */}
             <div className="mb-6">
               <div className="h-2 bg-sand rounded-full overflow-hidden">
                 <div
@@ -97,7 +90,6 @@ export default function OrderSuccessPage() {
               </div>
             </div>
 
-            {/* Time remaining */}
             <div className="flex items-center justify-between p-4 bg-sand/30 rounded-xl">
               <div>
                 <p className="text-charcoal/60 text-sm">Estimated delivery</p>
@@ -112,8 +104,7 @@ export default function OrderSuccessPage() {
             </div>
           </div>
 
-          {/* Order summary */}
-          <div className="bg-sand/20 rounded-xl p-6 mb-8">
+          <div className="bg-sand/20 rounded-2xl p-6 mb-8 shadow-card">
             <h3 className="font-display text-lg font-semibold text-charcoal mb-4">Order Summary</h3>
             {currentOrder.items.map((item) => (
               <div key={item.id} className="flex justify-between py-2 text-charcoal/80">

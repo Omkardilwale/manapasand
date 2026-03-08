@@ -6,16 +6,16 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LoginModal from "@/components/LoginModal";
-import { menuItems, menuCategories, type FoodType } from "@/data/menu";
+import { menuItems, menuCategories } from "@/data/menu";
 import { useApp } from "@/context/AppContext";
 
-export default function MenuPage() {
+export default function MenuPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const catFromUrl = searchParams.get("cat");
   const { isLoggedIn, login, addToCart, cart } = useApp();
-  const [filter, setFilter] = useState<FoodType | "all">("all");
-  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [filter, setFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
   const [showLoginModal, setShowLoginModal] = useState(false);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function MenuPage() {
     }
   }, [catFromUrl]);
 
-  const handleLoginSuccess = (mobile: string) => {
+  const handleLoginSuccess = (mobile) => {
     login(mobile);
     setShowLoginModal(false);
   };
@@ -42,13 +42,10 @@ export default function MenuPage() {
     return typeMatch && categoryMatch;
   });
 
-  const groupedByCategory = menuCategories.reduce(
-    (acc, cat) => {
-      acc[cat] = filteredItems.filter((item) => item.category === cat);
-      return acc;
-    },
-    {} as Record<string, typeof filteredItems>
-  );
+  const groupedByCategory = menuCategories.reduce((acc, cat) => {
+    acc[cat] = filteredItems.filter((item) => item.category === cat);
+    return acc;
+  }, {});
 
   return (
     <>
@@ -66,16 +63,13 @@ export default function MenuPage() {
               Authentic flavors, crafted with love. Explore our full menu.
             </p>
 
-            {/* Veg / Non-Veg Filter */}
             <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 sm:mb-8">
-              {(["all", "veg", "nonveg"] as const).map((option) => (
+              {["all", "veg", "nonveg"].map((option) => (
                 <button
                   key={option}
                   onClick={() => setFilter(option)}
-                  className={`px-4 sm:px-6 py-2.5 min-h-[44px] flex items-center rounded-full font-medium transition-all ${
-                    filter === option
-                      ? "bg-terracotta text-cream"
-                      : "bg-sand/70 text-charcoal hover:bg-sand"
+                  className={`px-4 sm:px-6 py-2.5 min-h-[44px] flex items-center rounded-full font-medium transition-all duration-300 ${
+                    filter === option ? "bg-terracotta text-cream shadow-sm" : "bg-sand/70 text-charcoal hover:bg-sand"
                   }`}
                 >
                   {option === "all" ? "All" : option === "veg" ? "🟢 Veg" : "🔴 Non-Veg"}
@@ -83,14 +77,11 @@ export default function MenuPage() {
               ))}
             </div>
 
-            {/* Category Filter */}
             <div className="flex flex-wrap justify-center gap-2 max-w-2xl mx-auto">
               <button
                 onClick={() => setCategoryFilter("all")}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  categoryFilter === "all"
-                    ? "bg-charcoal text-cream"
-                    : "bg-white/80 text-charcoal hover:bg-sand"
+                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
+                  categoryFilter === "all" ? "bg-charcoal text-cream" : "bg-white/80 text-charcoal hover:bg-sand"
                 }`}
               >
                 All
@@ -99,10 +90,8 @@ export default function MenuPage() {
                 <button
                   key={cat}
                   onClick={() => setCategoryFilter(cat)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    categoryFilter === cat
-                      ? "bg-charcoal text-cream"
-                      : "bg-white/80 text-charcoal hover:bg-sand"
+                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
+                    categoryFilter === cat ? "bg-charcoal text-cream" : "bg-white/80 text-charcoal hover:bg-sand"
                   }`}
                 >
                   {cat}
@@ -125,7 +114,7 @@ export default function MenuPage() {
                       {items.map((item) => (
                         <div
                           key={item.id}
-                          className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow"
+                          className="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300"
                         >
                           <div className="flex">
                             <div className="flex-1 min-w-0 p-4 sm:p-5">
@@ -144,12 +133,10 @@ export default function MenuPage() {
                                     {item.description}
                                   </p>
                                   <div className="flex items-center justify-between mt-3">
-                                    <p className="text-terracotta font-semibold">
-                                      ₹{item.price}
-                                    </p>
+                                    <p className="text-terracotta font-semibold">₹{item.price}</p>
                                     <button
                                       onClick={() => addToCart(item)}
-                                      className="px-4 py-2 min-h-[40px] bg-terracotta text-cream text-sm font-medium rounded-lg hover:bg-terracotta/90 transition-colors"
+                                      className="px-4 py-2 min-h-[40px] bg-terracotta text-cream text-sm font-medium rounded-xl hover:bg-terracotta/90 hover:scale-105 active:scale-95 transition-all duration-300"
                                     >
                                       Add
                                     </button>
@@ -181,11 +168,10 @@ export default function MenuPage() {
           </div>
         </section>
 
-        {/* Floating Cart Button */}
         {cart.length > 0 && (
           <Link
             href="/checkout"
-            className="fixed z-40 flex items-center gap-2 px-4 sm:px-6 py-3 min-h-[48px] bg-terracotta text-cream rounded-full shadow-lg font-semibold hover:bg-terracotta/90 transition-colors"
+            className="fixed z-40 flex items-center gap-2 px-4 sm:px-6 py-3 min-h-[48px] bg-terracotta text-cream rounded-full shadow-card-hover font-semibold hover:bg-terracotta/90 hover:scale-105 active:scale-100 transition-all duration-300 animate-slide-in-right"
             style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))", right: "calc(1rem + env(safe-area-inset-right, 0px))" }}
           >
             <span>Cart ({cart.length})</span>

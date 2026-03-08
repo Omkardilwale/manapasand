@@ -6,36 +6,11 @@ import {
   useState,
   useCallback,
   useEffect,
-  ReactNode,
 } from "react";
-import type { MenuItem } from "@/data/menu";
-
-export interface Address {
-  id: string;
-  label: string;
-  address: string;
-  landmark?: string;
-  city: string;
-  pincode: string;
-  phone: string;
-}
-
-interface CartItem extends MenuItem {
-  quantity: number;
-}
-
-export interface Order {
-  id: string;
-  items: CartItem[];
-  total: number;
-  address: Address;
-  placedAt: string;
-  etaMinutes: number;
-}
 
 const ORDERS_STORAGE_KEY = "manapasand_orders";
 
-function getStoredOrders(): Order[] {
+function getStoredOrders() {
   if (typeof window === "undefined") return [];
   try {
     const saved = sessionStorage.getItem(ORDERS_STORAGE_KEY);
@@ -45,28 +20,10 @@ function getStoredOrders(): Order[] {
   }
 }
 
-function saveOrdersToStorage(orders: Order[]) {
+function saveOrdersToStorage(orders) {
   if (typeof window !== "undefined") {
     sessionStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
   }
-}
-
-interface AppContextType {
-  isLoggedIn: boolean;
-  mobile: string;
-  login: (mobile: string) => void;
-  logout: () => void;
-  addresses: Address[];
-  addAddress: (addr: Omit<Address, "id">) => void;
-  cart: CartItem[];
-  addToCart: (item: MenuItem, qty?: number) => void;
-  removeFromCart: (itemId: string) => void;
-  updateQuantity: (itemId: string, qty: number) => void;
-  cartTotal: number;
-  clearCart: () => void;
-  currentOrder: Order | null;
-  placeOrder: (address: Address) => void;
-  orders: Order[];
 }
 
 const STORAGE_KEYS = {
@@ -76,15 +33,15 @@ const STORAGE_KEYS = {
   cart: "manapasand_cart",
 };
 
-const AppContext = createContext<AppContextType | null>(null);
+const AppContext = createContext(null);
 
-export function AppProvider({ children }: { children: ReactNode }) {
+export function AppProvider({ children }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [mobile, setMobile] = useState("");
-  const [addresses, setAddresses] = useState<Address[]>([]);
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [currentOrder, setCurrentOrder] = useState<Order | null>(null);
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [addresses, setAddresses] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [currentOrder, setCurrentOrder] = useState(null);
+  const [orders, setOrders] = useState([]);
 
   useEffect(() => {
     setOrders(getStoredOrders());
@@ -105,7 +62,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = useCallback((m: string) => {
+  const login = useCallback((m) => {
     setIsLoggedIn(true);
     setMobile(m);
     localStorage.setItem(STORAGE_KEYS.loggedIn, "true");
@@ -119,8 +76,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem(STORAGE_KEYS.mobile);
   }, []);
 
-  const addAddress = useCallback((addr: Omit<Address, "id">) => {
-    const newAddr: Address = {
+  const addAddress = useCallback((addr) => {
+    const newAddr = {
       ...addr,
       id: `addr_${Date.now()}`,
     };
@@ -131,10 +88,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const addToCart = useCallback((item: MenuItem, qty = 1) => {
+  const addToCart = useCallback((item, qty = 1) => {
     setCart((prev) => {
       const existing = prev.find((i) => i.id === item.id);
-      let next: CartItem[];
+      let next;
       if (existing) {
         next = prev.map((i) =>
           i.id === item.id ? { ...i, quantity: i.quantity + qty } : i
@@ -147,7 +104,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const removeFromCart = useCallback((itemId: string) => {
+  const removeFromCart = useCallback((itemId) => {
     setCart((prev) => {
       const next = prev.filter((i) => i.id !== itemId);
       localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(next));
@@ -155,7 +112,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const updateQuantity = useCallback((itemId: string, qty: number) => {
+  const updateQuantity = useCallback((itemId, qty) => {
     setCart((prev) => {
       if (qty <= 0) {
         const next = prev.filter((i) => i.id !== itemId);
@@ -175,10 +132,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem(STORAGE_KEYS.cart);
   }, []);
 
-  const placeOrder = useCallback((address: Address) => {
+  const placeOrder = useCallback((address) => {
     const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
     const etaMinutes = 25 + Math.floor(Math.random() * 15);
-    const order: Order = {
+    const order = {
       id: `ORD${Date.now()}`,
       items: [...cart],
       total,

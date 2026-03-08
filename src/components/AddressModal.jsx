@@ -1,23 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { Address } from "@/context/AppContext";
 
-interface AddressModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSelect: (address: Address) => void;
-  addresses: Address[];
-  addAddress: (addr: Omit<Address, "id">) => void;
-}
-
-export default function AddressModal({
-  isOpen,
-  onClose,
-  onSelect,
-  addresses,
-  addAddress,
-}: AddressModalProps) {
+export default function AddressModal({ isOpen, onClose, onSelect, addresses, addAddress }) {
   const [showAddForm, setShowAddForm] = useState(false);
   const [form, setForm] = useState({
     label: "Home",

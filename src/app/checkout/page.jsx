@@ -13,7 +13,7 @@ import { useApp } from "@/context/AppContext";
 export default function CheckoutPage() {
   const router = useRouter();
   const { isLoggedIn, cart, cartTotal, updateQuantity, placeOrder, addresses, addAddress, login } = useApp();
-  const [selectedAddress, setSelectedAddress] = useState<typeof addresses[0] | null>(null);
+  const [selectedAddress, setSelectedAddress] = useState(null);
   const [showAddressModal, setShowAddressModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -61,8 +61,7 @@ export default function CheckoutPage() {
         <div className="max-w-3xl mx-auto px-4 xs:px-6">
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-charcoal mb-6 sm:mb-8">Checkout</h1>
 
-          {/* Address Section */}
-          <div className="bg-white rounded-xl shadow-md p-6 mb-6">
+          <div className="bg-white rounded-2xl shadow-card p-4 sm:p-6 mb-4 sm:mb-6">
             <h2 className="font-display text-xl font-semibold text-charcoal mb-4">Delivery Address</h2>
             {selectedAddress ? (
               <div className="flex items-start justify-between gap-4">
@@ -71,10 +70,7 @@ export default function CheckoutPage() {
                   <p className="text-charcoal/70 text-sm">{selectedAddress.address}</p>
                   <p className="text-charcoal/70 text-sm">{selectedAddress.city}, {selectedAddress.pincode}</p>
                 </div>
-                <button
-                  onClick={() => setShowAddressModal(true)}
-                  className="text-terracotta font-medium text-sm"
-                >
+                <button onClick={() => setShowAddressModal(true)} className="text-terracotta font-medium text-sm">
                   Change
                 </button>
               </div>
@@ -88,8 +84,7 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          {/* Order Items */}
-          <div className="bg-white rounded-xl shadow-md p-6 mb-6">
+          <div className="bg-white rounded-2xl shadow-card p-4 sm:p-6 mb-4 sm:mb-6">
             <h2 className="font-display text-xl font-semibold text-charcoal mb-4">Order Summary</h2>
             <div className="space-y-4">
               {cart.map((item) => (
@@ -101,14 +96,14 @@ export default function CheckoutPage() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="w-9 h-9 min-w-[36px] rounded-full bg-sand flex items-center justify-center"
+                      className="w-9 h-9 min-w-[36px] rounded-full bg-sand flex items-center justify-center hover:bg-sand/80 transition-colors"
                     >
                       −
                     </button>
                     <span className="w-8 text-center">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="w-9 h-9 min-w-[36px] rounded-full bg-sand flex items-center justify-center"
+                      className="w-9 h-9 min-w-[36px] rounded-full bg-sand flex items-center justify-center hover:bg-sand/80 transition-colors"
                     >
                       +
                     </button>
@@ -118,16 +113,12 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* Total & Place Order */}
           <div className="bg-sand/30 rounded-xl p-6 mb-6">
             <div className="flex justify-between text-lg font-semibold text-charcoal mb-4">
               <span>Total</span>
               <span>₹{cartTotal}</span>
             </div>
-            <button
-              onClick={handlePlaceOrder}
-              className="w-full btn-primary py-4"
-            >
+            <button onClick={handlePlaceOrder} className="w-full btn-primary py-4">
               Place Order
             </button>
           </div>

@@ -2,14 +2,8 @@
 
 import { useState } from "react";
 
-interface PaymentModalProps {
-  isOpen: boolean;
-  amount: number;
-  onSuccess: () => void;
-}
-
-export default function PaymentModal({ isOpen, amount, onSuccess }: PaymentModalProps) {
-  const [step, setStep] = useState<"pay" | "success">("pay");
+export default function PaymentModal({ isOpen, amount, onSuccess }) {
+  const [step, setStep] = useState("pay");
 
   const handlePay = () => {
     setStep("success");

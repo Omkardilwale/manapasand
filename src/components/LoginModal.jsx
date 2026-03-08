@@ -2,14 +2,8 @@
 
 import { useState } from "react";
 
-interface LoginModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSuccess: (mobile: string) => void;
-}
-
-export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalProps) {
-  const [step, setStep] = useState<"mobile" | "otp">("mobile");
+export default function LoginModal({ isOpen, onClose, onSuccess }) {
+  const [step, setStep] = useState("mobile");
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
@@ -22,7 +16,6 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
     }
     setError("");
     setStep("otp");
-    // Demo: In real app, API would send OTP. For demo we accept 123456
   };
 
   const handleVerifyOtp = () => {
@@ -30,7 +23,6 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
       setError("Enter 6-digit OTP");
       return;
     }
-    // Demo: Accept any 6 digits. Real app would verify with backend
     setError("");
     onSuccess(mobile);
   };
@@ -38,17 +30,17 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-charcoal/60 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-charcoal/60 backdrop-blur-md overflow-y-auto">
       <div className="bg-cream rounded-2xl shadow-2xl w-full max-w-md my-auto overflow-hidden min-w-0">
         <div className="p-4 sm:p-6">
           <div className="flex justify-between items-center mb-6">
             <h2 className="font-display text-xl sm:text-2xl font-semibold text-charcoal">
               {step === "mobile" ? "Enter Mobile Number" : "Verify OTP"}
             </h2>
-<button
-                onClick={onClose}
-                className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-charcoal/70 hover:text-charcoal rounded-full hover:bg-sand"
-              >
+            <button
+              onClick={onClose}
+              className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-charcoal/70 hover:text-charcoal rounded-full hover:bg-sand"
+            >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -65,14 +57,11 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
                 placeholder="10-digit mobile number"
-                className="w-full px-4 py-3 border border-sand rounded-lg focus:outline-none focus:ring-2 focus:ring-terracotta"
+                className="w-full px-4 py-3 border border-sand rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta transition-shadow"
                 maxLength={10}
               />
               {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
-              <button
-                onClick={handleSendOtp}
-                className="w-full mt-4 btn-primary"
-              >
+              <button onClick={handleSendOtp} className="w-full mt-4 btn-primary">
                 Send OTP
               </button>
             </>
@@ -80,10 +69,7 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
             <>
               <p className="text-charcoal/70 mb-4">
                 OTP sent to +91 {mobile}
-                <button
-                  onClick={() => setStep("mobile")}
-                  className="ml-2 text-terracotta underline"
-                >
+                <button onClick={() => setStep("mobile")} className="ml-2 text-terracotta underline">
                   Change
                 </button>
               </p>
@@ -93,15 +79,12 @@ export default function LoginModal({ isOpen, onClose, onSuccess }: LoginModalPro
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="Enter 6-digit OTP"
-                className="w-full px-4 py-3 border border-sand rounded-lg focus:outline-none focus:ring-2 focus:ring-terracotta text-center text-xl tracking-[0.5em]"
+                className="w-full px-4 py-3 border border-sand rounded-xl focus:outline-none focus:ring-2 focus:ring-terracotta text-center text-xl tracking-[0.5em] transition-shadow"
                 maxLength={6}
               />
               {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
               <p className="text-charcoal/50 text-xs mt-2">Demo: OTP 123456 works</p>
-              <button
-                onClick={handleVerifyOtp}
-                className="w-full mt-4 btn-primary"
-              >
+              <button onClick={handleVerifyOtp} className="w-full mt-4 btn-primary">
                 Verify & Continue
               </button>
             </>

@@ -1,15 +1,3 @@
-export type FoodType = "veg" | "nonveg";
-
-export interface MenuItem {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  type: FoodType;
-  image?: string;
-  category: string;
-}
-
 export const menuCategories = [
   "Biryani",
   "Starters",
@@ -18,9 +6,9 @@ export const menuCategories = [
   "Rice & Dal",
   "Desserts",
   "Beverages",
-] as const;
+];
 
-export const menuItems: MenuItem[] = [
+export const menuItems = [
   // BIRYANI
   { id: "b1", name: "Hyderabadi Chicken Biryani", description: "Authentic dum biryani with tender chicken, basmati rice & aromatic spices", price: 299, type: "nonveg", category: "Biryani", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80" },
   { id: "b2", name: "Mutton Biryani", description: "Slow-cooked mutton with fragrant rice & saffron", price: 349, type: "nonveg", category: "Biryani", image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&q=80" },

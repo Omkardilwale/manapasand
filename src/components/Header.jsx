@@ -19,7 +19,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
 
-  const handleAuthClick = (e: React.MouseEvent, href: string) => {
+  const handleAuthClick = (e, href) => {
     if (!isLoggedIn) {
       e.preventDefault();
       setLoginModalOpen(true);
@@ -29,7 +29,7 @@ export default function Header() {
     }
   };
 
-  const handleLoginSuccess = (mobile: string) => {
+  const handleLoginSuccess = (mobile) => {
     login(mobile);
     setLoginModalOpen(false);
     router.push("/menu");
@@ -37,9 +37,9 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-sand/50 safe-area-inset-top">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-sand/50 shadow-sm safe-area-inset-top">
         <nav className="max-w-7xl mx-auto px-4 xs:px-6 py-3 sm:py-4 flex items-center justify-between gap-2">
-          <Link href="/" className="font-display text-xl xs:text-2xl sm:text-2xl md:text-3xl font-semibold text-charcoal tracking-tight truncate min-w-0">
+          <Link href="/" className="font-display text-xl xs:text-2xl sm:text-2xl md:text-3xl font-semibold text-charcoal tracking-tight truncate min-w-0 hover:text-terracotta transition-colors">
             Manapasand Biryani
           </Link>
 
@@ -54,10 +54,7 @@ export default function Header() {
                     {link.label}
                   </button>
                 ) : (
-                  <Link
-                    href={link.href}
-                    className="text-charcoal/80 hover:text-terracotta transition-colors font-medium tracking-wide"
-                  >
+                  <Link href={link.href} className="text-charcoal/80 hover:text-terracotta transition-colors font-medium tracking-wide">
                     {link.label}
                   </Link>
                 )}
@@ -67,7 +64,7 @@ export default function Header() {
 
           <div className="hidden md:flex items-center gap-4">
             {cart.length > 0 && (
-              <Link href="/checkout" className="relative px-4 py-2 bg-terracotta/10 text-terracotta rounded-lg font-medium">
+              <Link href="/checkout" className="relative px-4 py-2 bg-terracotta/10 text-terracotta rounded-xl font-medium hover:bg-terracotta/20 transition-colors">
                 Cart ({cart.length})
               </Link>
             )}

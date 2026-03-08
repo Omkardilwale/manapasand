@@ -32,10 +32,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerLinks.explore.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-cream/80 hover:text-terracotta transition-colors"
-                  >
+                  <Link href={link.href} className="text-cream/80 hover:text-terracotta transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -62,7 +59,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-cream/20 text-center text-cream/60 text-sm">
-          © {new Date().getFullYear()} Manapasand Biryani House. All rights reserved.
+          <p className="mb-1">Manapasand Biryani House — Where tradition meets taste</p>
+          <p>© {new Date().getFullYear()} Manapasand Biryani House. All rights reserved.</p>
         </div>
       </div>
     </footer>

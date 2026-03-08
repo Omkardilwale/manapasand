@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond } from "next/font/google";
 import { AppProvider } from "@/context/AppContext";
 import "./globals.css";
@@ -16,7 +15,7 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Manapasand Biryani House | Authentic Biryani & Indian Cuisine",
   description:
     "Experience authentic biryani and Indian dishes at Manapasand Biryani House. Veg & non-veg options, desserts, and more. Order now!",
@@ -28,11 +27,7 @@ export const viewport = {
   maximumScale: 5,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${playfair.variable} ${cormorant.variable}`}>
       <body className="font-body antialiased bg-cream text-charcoal">
