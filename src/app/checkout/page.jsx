@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -12,6 +12,7 @@ import { useApp } from "@/context/AppContext";
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const orderPlacedRef = useRef(false);
   const { isLoggedIn, cart, cartTotal, updateQuantity, placeOrder, addresses, addAddress, login } = useApp();
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [showAddressModal, setShowAddressModal] = useState(false);
@@ -19,7 +20,7 @@ export default function CheckoutPage() {
   const [showLoginModal, setShowLoginModal] = useState(false);
 
   useEffect(() => {
-    if (cart.length === 0) {
+    if (cart.length === 0 && !orderPlacedRef.current) {
       router.replace("/");
     }
   }, [cart.length, router]);
@@ -46,9 +47,10 @@ export default function CheckoutPage() {
 
   const handlePaymentSuccess = () => {
     if (selectedAddress) {
+      orderPlacedRef.current = true;
       placeOrder(selectedAddress);
       setShowPaymentModal(false);
-      router.push("/my-orders");
+      router.replace("/my-orders");
     }
   };
 

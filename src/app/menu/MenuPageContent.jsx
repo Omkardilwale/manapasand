@@ -110,48 +110,44 @@ export default function MenuPageContent() {
                     <h2 className="font-display text-3xl font-semibold text-charcoal mb-8 pb-2 border-b-2 border-terracotta/30">
                       {category}
                     </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
                       {items.map((item) => (
                         <div
                           key={item.id}
-                          className="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300"
+                          className="group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
                         >
-                          <div className="flex">
-                            <div className="flex-1 min-w-0 p-4 sm:p-5">
-                              <div className="flex items-start gap-2">
-                                <span
-                                  className={`w-4 h-4 rounded-full flex-shrink-0 mt-0.5 ${
-                                    item.type === "veg" ? "bg-green-600" : "bg-red-600"
-                                  }`}
-                                  title={item.type === "veg" ? "Veg" : "Non-Veg"}
-                                />
-                                <div>
-                                  <h3 className="font-display text-lg sm:text-xl font-semibold text-charcoal truncate">
-                                    {item.name}
-                                  </h3>
-                                  <p className="text-charcoal/70 text-sm mt-1 line-clamp-2">
-                                    {item.description}
-                                  </p>
-                                  <div className="flex items-center justify-between mt-3">
-                                    <p className="text-terracotta font-semibold">₹{item.price}</p>
-                                    <button
-                                      onClick={() => addToCart(item)}
-                                      className="px-4 py-2 min-h-[40px] bg-terracotta text-cream text-sm font-medium rounded-xl hover:bg-terracotta/90 hover:scale-105 active:scale-95 transition-all duration-300"
-                                    >
-                                      Add
-                                    </button>
-                                  </div>
-                                </div>
-                              </div>
+                          <div className="relative h-36 sm:h-40 overflow-hidden">
+                            <div
+                              className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                              style={{
+                                backgroundImage: item.image ? `url('${item.image}')` : undefined,
+                                backgroundColor: item.image ? undefined : "#E8DFD0",
+                              }}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                            <div className="absolute top-2 left-2 w-6 h-6 rounded-full bg-white/95 shadow-sm flex items-center justify-center">
+                              <span
+                                className={`w-3 h-3 rounded-full ${item.type === "veg" ? "bg-green-600" : "bg-red-600"}`}
+                                title={item.type === "veg" ? "Veg" : "Non-Veg"}
+                              />
                             </div>
-                            {item.image && (
-                              <div className="w-20 h-20 xs:w-24 xs:h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-sand/50">
-                                <div
-                                  className="w-full h-full bg-cover bg-center"
-                                  style={{ backgroundImage: `url('${item.image}')` }}
-                                />
-                              </div>
-                            )}
+                          </div>
+                          <div className="p-4 sm:p-5">
+                            <h3 className="font-display text-lg font-semibold text-charcoal line-clamp-1">
+                              {item.name}
+                            </h3>
+                            <p className="text-charcoal/70 text-sm mt-1.5 line-clamp-2 min-h-[2.5rem]">
+                              {item.description}
+                            </p>
+                            <div className="flex items-center justify-between mt-4">
+                              <p className="text-terracotta font-semibold text-lg">₹{item.price}</p>
+                              <button
+                                onClick={() => addToCart(item)}
+                                className="px-4 py-2 min-h-[40px] bg-terracotta text-cream text-sm font-medium rounded-xl hover:bg-terracotta/90 hover:scale-105 active:scale-95 transition-all duration-300"
+                              >
+                                Add
+                              </button>
+                            </div>
                           </div>
                         </div>
                       ))}
